@@ -365,3 +365,23 @@ test('role-protected hotel booking lifecycle works end to end', async () => {
   assert.equal(await Hotel.exists({ _id: hotelId }), null, 'Removing an owner must remove their property data.')
   hotelId = null
 })
+
+test('production auth cookies support separately hosted frontend and API', async () => {
+  const previousNodeEnv = process.env.NODE_ENV
+  process.env.NODE_ENV = 'production'
+
+  try {
+    const result = await request('/auth/login', {
+      method: 'POST',
+      body: { email: emails.admin, password: 'TemporaryPass123!' },
+    })
+    assert.equal(result.response.status, 200)
+    const cookie = result.response.headers.getSetCookie?.()[0] || result.response.headers.get('set-cookie')
+    assert.match(cookie, /;\s*SameSite=None/i)
+    assert.match(cookie, /;\s*Secure/i)
+    assert.match(cookie, /;\s*HttpOnly/i)
+  } finally {
+    if (previousNodeEnv === undefined) delete process.env.NODE_ENV
+    else process.env.NODE_ENV = previousNodeEnv
+  }
+})

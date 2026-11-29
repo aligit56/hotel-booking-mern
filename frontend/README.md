@@ -1,16 +1,20 @@
-# React + Vite
+# Staywell frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React, Vite, Tailwind CSS, and React Router client for the Staywell hotel-booking app.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies with `npm install`.
+2. Start the backend API and local MongoDB as described in the repository [README](../README.md).
+3. Start the frontend with `npm run dev`. By default, the API client uses the current browser hostname on port 5000. To override it, copy `.env.example` to `.env.local` and set `VITE_API_URL`.
 
-## React Compiler
+## Checks
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `npm run lint` runs Oxlint.
+- `npm run build` creates the production site in `dist/`.
 
-## Expanding the Oxlint configuration
+## Vercel deployment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Import the repository in Vercel and set the project root directory to `frontend`. Add `VITE_API_URL` as an environment variable, using the deployed API URL followed by `/api` (for example, `https://your-api.onrender.com/api`). `vercel.json` enables client-side route fallback.
+
+The API must also allow the deployed Vercel origin in its `CLIENT_URL` environment variable. See the repository [deployment instructions](../README.md#deploying).

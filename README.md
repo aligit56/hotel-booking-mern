@@ -27,6 +27,18 @@ MERN hotel booking app with five CRUD resources: users, hotels, rooms, bookings,
 
 The browser app runs at `http://localhost:5173`; the API runs at `http://localhost:5000/api`. In development, the API client follows the browser hostname so authentication cookies work consistently on both `localhost` and `127.0.0.1`. Set `VITE_API_URL` in the frontend environment to override the API URL for deployment. The API uses an HTTP-only JWT cookie, with credentialed CORS configured by `CLIENT_URL`.
 
+## Deploying
+
+The repository includes a Render Blueprint in `render.yaml` and Vercel SPA routing in `frontend/vercel.json`. A production deployment also requires a MongoDB Atlas database and provider accounts; deployment credentials and connection strings should be entered directly in the providers, not committed to Git.
+
+1. Create a MongoDB Atlas database and copy its connection URI. Create a database user with a strong password and configure Atlas network access for the API host.
+2. In Vercel, import this repository with `frontend` as the root directory and deploy once to obtain its HTTPS origin. `VITE_API_URL` can be left unset for this initial deployment.
+3. In Render, create a new Blueprint from this repository. Provide the Atlas URI for `MONGO_URI` and the exact Vercel HTTPS origin for `CLIENT_URL` (for example, `https://your-app.vercel.app`, without a trailing slash). The Blueprint generates `JWT_SECRET` and provides the API URL after deployment.
+4. In Vercel, set `VITE_API_URL` to the Render API origin with `/api` appended (for example, `https://your-api.onrender.com/api`) and redeploy. Test registration, login, booking, and logout on the public site. Production auth cookies use `SameSite=None; Secure` because the Vercel and Render origins are cross-site.
+5. To create an administrator, run `npm run create-admin` with `MONGO_URI`, `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` set securely in a trusted environment connected to the Atlas database. Registration does not grant admin access.
+
+The free Render service uses ephemeral local storage, so owner-uploaded photos may not persist through restarts or redeployments. Use durable object storage for production uploads. Free hosting plans may also spin down while idle.
+
 The inventory references real hotel names in Islamabad, Lahore, Karachi, Murree, Hunza, and Skardu. Seeded listing rates and availability are illustrative PKR values, and destination photos are not presented as hotel photography. A booking in the app does not reserve a room at the named real-world property. Do not present seeded listings as live offers. The homepage displays reviews only after a guest submits one for a completed booking.
 
 ### Destination and property photos
